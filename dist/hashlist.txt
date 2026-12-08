@@ -1,0 +1,5 @@
+# WATCH DOGS SHA-256 blocklist
+# Format:  <64 hex characters>  [optional name]      Lines starting with # are ignored.
+# Add hashes of known-bad files (from your own incident response, or a trusted threat feed) below.
+# The EICAR test file hash below lets you verify the blocklist engine safely:
+275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f  EICAR-Test-File

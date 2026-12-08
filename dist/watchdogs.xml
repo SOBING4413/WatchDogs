@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  WATCH DOGS configuration
+  Created by sobing4413 | Contributors: oemar, whydick | Published by 4.20
+
+  Environment variables such as %USERPROFILE% are expanded automatically.
+  Relative paths (HashList) are resolved against this file's folder.
+  Command-line options always override this file.
+-->
+<WatchDogs>
+  <!--
+    minScore            1-100   report threshold (SUSPECT from this score, HOSTILE from 70)
+    dutyPercent         2-100   share of time spent working; lower = gentler on the laptop
+    cpuLimit            10-100  scanning pauses while system CPU is above this value
+    maxFileMB                   files larger than this are skipped
+    workers             1-8     scan threads
+    quarantine                  false = report only (recommended). true = move HOSTILE files (score >= 70)
+                                into the quarantine folder. Reversible; system folders are NEVER touched.
+    color                       true / false
+    massChangeFiles     5-5000  ransomware canary: this many DISTINCT files changing ...
+    massChangeSeconds   2-600   ... within this many seconds raises an alert (guard mode)
+  -->
+  <Settings minScore="40" dutyPercent="40" cpuLimit="60" maxFileMB="256" workers="2" quarantine="false" color="true"
+            massChangeFiles="40" massChangeSeconds="10" />
+
+  <QuarantineDir>%LOCALAPPDATA%\WatchDogs\Quarantine</QuarantineDir>
+
+  <!-- SHA-256 blocklist (one hash per line). Relative to this file. -->
+  <HashList>hashlist.txt</HashList>
+
+  <!-- Folders protected in real time by the "guard" command (subfolders included) -->
+  <Watch>
+    <Path>%USERPROFILE%\Downloads</Path>
+    <Path>%USERPROFILE%\Desktop</Path>
+    <Path>%USERPROFILE%\Documents</Path>
+    <Path>%TEMP%</Path>
+  </Watch>
+
+  <!-- Paths that are never scanned (prefix match). Add trusted development folders here. -->
+  <Exclude>
+    <!-- <Path>D:\Projects\security-lab</Path> -->
+  </Exclude>
+</WatchDogs>
